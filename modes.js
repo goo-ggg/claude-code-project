@@ -99,10 +99,6 @@ A.modes.slides={name:'عرض',fx:[],hint:'افتح صور أو PDF، وحرّك 
    if(one){const q=h.pts[8],a=W/H,x=((q.x/a-.5)*1.4+.5)*W,y=((q.y-.5)*1.4+.5)*H,g=c.createRadialGradient(x,y,0,x,y,26);g.addColorStop(0,'#fff');g.addColorStop(.3,'#ff2a1a');g.addColorStop(1,'#ff2a1a00');c.fillStyle=g;c.fillRect(x-26,y-26,52,52)}
    if(h.tr.length>2&&now>this.cool){const m=h.tr.at(-1)[1]-h.tr[0][1];if(Math.abs(m)>Math.max(.32,h.s*1.3)){this.cool=now+1000;h.tr.length=0;this.key(m<0?1:-1)}}}}};
 
-// ---------- التبديل ----------
-const NAV={play:'لعب'};for(const k in A.modes)NAV[k]=A.modes[k].name;
-A.setMode=m=>{A.modes[A.mode]?.close?.();A.clearPad();A.mode=m;document.body.dataset.m=m;const M=A.modes[m];pn.hidden=!M;if(M){A.setFx(M.fx);M.open();A.hint(M.hint)}else A.restore();for(const b of $('modes').children)b.setAttribute('aria-current',b.dataset.m==m)};
-$('modes').append(...Object.entries(NAV).map(([k,n])=>{const b=el('button',{textContent:n,onclick:()=>A.setMode(k)});b.dataset.m=k;b.setAttribute('aria-current',k=='play');return b}));
-A.out.addEventListener('click',e=>{const M=A.modes[A.mode];if(!M?.tap)return;const r=A.out.getBoundingClientRect(),k=(A.out.classList.contains('fit')?Math.min:Math.max)(r.width/A.W,r.height/A.H);M.tap([(e.clientX-r.width/2)/k+A.W/2,(e.clientY-r.height/2)/k+A.H/2])});
 A._={R,S,fist,spread,count,vec};
+A.kit={$,pn,cl,load,store,el,tag,ring,bones,main,count,speak};
 }
