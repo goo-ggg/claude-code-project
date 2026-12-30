@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>إيدك سحر</title>
-<meta name="claude:search" content="Live webcam hand-tracking effects studio in Arabic. Turn on the camera and your hands get X-ray bones, fire, an energy orb, portals, a black hole, invisibility, clones, air drawing and pinch-to-play music. Dark full-screen camera view with a dock of effects, photo and video capture, and hand-gesture controls.">
+<meta name="claude:search" content="Live webcam hand-tracking effects studio in Arabic. Seven modes: effects, hand exercise coach with progress log, teach-your-own-sign recognizer, hand anatomy quiz, finger maths, air whiteboard and touchless slides. Effects include X-ray bones, fire, an energy orb, portals, a black hole, invisibility, clones and music. Dark full-screen camera view with photo and video capture.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
 <style>
@@ -33,28 +33,40 @@ input[type=range]{width:100px;accent-color:var(--fx);height:44px}
 #cols button{width:36px;padding:0}#cols i{width:20px;height:20px;border-radius:50%;background:var(--c)}#cols [aria-pressed=true] i{box-shadow:0 0 0 2px #08090a,0 0 0 4px var(--c)}
 .on{background:#ffffff2b}
 #rec i{width:13px;height:13px;border-radius:50%;background:var(--hot)}#rec.on i{border-radius:3px}
-#top{position:fixed;top:12px;inset-inline:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-size:14px}#top>*{pointer-events:auto}
+#top{gap:10px;position:fixed;top:12px;inset-inline:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-size:14px}#top>*{pointer-events:auto}
 #stat:empty{display:none}#stat{background:var(--panel);border-radius:9px;padding:5px 12px;font-variant-numeric:tabular-nums}
 #count{position:fixed;inset:0;display:grid;place-items:center;font-size:30vmin;font-weight:700;pointer-events:none;text-shadow:0 0 40px #000}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
 dialog{background:#121516;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;width:min(720px,94vw)}dialog::backdrop{background:#000b}
 dialog img,dialog video{width:100%;max-height:62vh;object-fit:contain;border-radius:8px;display:block;margin-bottom:12px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0 0 14px}dt{font-weight:700}dd{margin:0;color:#ced9d9}h2{margin:0 0 12px;font-size:22px}
-.quiet #ui,.quiet #top{opacity:0;pointer-events:none}.quiet #ui *{pointer-events:none}
+.quiet #ui,.quiet #top,.quiet #panel{opacity:0;pointer-events:none}.quiet #ui *{pointer-events:none}
 @media(max-width:600px){#tools .word{display:none}input[type=range]{width:76px}}
-</style></head><body>
+#modes{overflow-x:auto;scrollbar-width:none}#modes button{flex:none;color:var(--dim)}#modes [aria-current=true]{background:var(--ink);color:#08090a;font-weight:700}#stat{flex:none}
+#panel{position:fixed;top:76px;inset-inline-start:12px;width:300px;max-height:calc(100dvh - 180px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+#panel>*{flex:none}#panel h2{margin:0;font-size:20px}#panel p{margin:0;font-size:14px;color:#ced9d9}#panel .row{gap:8px}
+#panel button,#panel label.btn{border:1px solid #6b7778;font-size:15px}#panel .main{min-height:44px;border:0;font-size:16px}
+#panel .big{font-size:44px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+#panel select,#panel input[type=text]{font:inherit;color:inherit;background:#08090a;border:1px solid #6b7778;border-radius:10px;min-height:44px;padding:0 12px;width:100%}
+.meter{height:12px;border-radius:6px;background:#2b3233;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--fx)}
+.hist{display:flex;align-items:flex-end;gap:4px;height:96px;margin-block:8px;border-bottom:1px solid #6b7778}.hist div{flex:1;max-width:26px;background:var(--fx);border-radius:4px 4px 0 0;min-height:3px}
+.sg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+body:not([data-m=play]) .playonly{display:none!important}
+@media(max-width:700px){#stat{display:none}#panel{inset:auto 12px 128px;width:auto;max-height:36dvh}}
+</style></head><body data-m="play">
 <canvas id="view" width="1280" height="720"></canvas>
-<div id="top" hidden><span id="stat"></span><claude-share></claude-share></div>
+<div id="top" hidden><nav class="bar" id="modes" aria-label="الأوضاع"></nav><span id="stat"></span><claude-share></claude-share></div>
 <main id="start"><h1>إيدك سحر</h1>
 <p>افتح الكاميرا وارفع إيدك: عضم بأشعة X، نار، بوابات، إخفاء، ومزيكا بصوابعك. الصورة بتتعالج على جهازك ومش بتتبعت لأي حد.</p>
 <progress id="prog" max="1" value="0" hidden></progress><p id="msg" role="alert"></p>
 <div class="row"><button class="main" id="cam">افتح الكاميرا</button><label class="btn alt">جرّب بصورة أو فيديو<input id="file" type="file" accept="image/*,video/*" style="position:absolute;opacity:0;width:1px"></label></div></main>
-<div id="ui" hidden><div id="hint" role="status"></div><div class="bar" id="fx" role="group" aria-label="التأثيرات"></div>
-<div class="bar" id="tools"><button id="mix" aria-pressed="false" title="شغّل أكتر من تأثير مع بعض">دمج</button><label class="sl">القوة<input id="pow" type="range" min=".2" max="1.6" step=".05" value="1"></label><span id="cols" role="group" aria-label="اللون"></span>
+<div id="ui" hidden><div id="hint" role="status"></div><div class="bar playonly" id="fx" role="group" aria-label="التأثيرات"></div>
+<div class="bar" id="tools"><button id="mix" class="playonly" aria-pressed="false" title="شغّل أكتر من تأثير مع بعض">دمج</button><label class="sl playonly">القوة<input id="pow" type="range" min=".2" max="1.6" step=".05" value="1"></label><span id="cols" role="group" aria-label="اللون"></span>
 <button id="shot">صورة</button><button id="rec"><i></i><span id="recT">تسجيل</span></button><button id="flip" title="بدّل الكاميرا">قلب</button><button id="full">ملء الشاشة</button><button id="help">الحركات</button></div></div>
+<section id="panel" hidden></section>
 <div id="count"></div><div id="flash"></div>
 <dialog id="out"><div id="prev"></div><div class="row"><button class="main" id="save">احفظ</button><button id="close">اقفل</button></div></dialog>
 <dialog id="hd"><h2>اتحكم من غير ما تلمس الجهاز</h2><dl>
 <dt>علامة الروك مع الإبهام</dt><dd>ثبّتها لحظة: التأثير اللي بعده</dd><dt>علامة النصر</dt><dd>ثبّتها: صورة بعد 3 ثواني</dd><dt>قبضة وبعدين افتحها</dt><dd>موجة انفجار من كفك</dd><dt>إبهام لتحت</dt><dd>يمسح الرسم</dd><dt>لمّ الإبهام والسبابة</dt><dd>قلم في "رسم"، ونغمة في "مزيكا"</dd>
 <dt>الكيبورد</dt><dd>الأسهم للتنقل، مسافة للصورة، R للتسجيل، H يخفي الأزرار، F ملء الشاشة</dd></dl><button class="main" id="hc">تمام</button></dialog>
-<script src="shaders.js"></script><script src="app.js"></script></body></html>
+<script src="shaders.js"></script><script src="app.js"></script><script src="modes.js"></script></body></html>
