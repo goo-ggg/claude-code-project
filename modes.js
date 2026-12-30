@@ -14,8 +14,8 @@ const spread=w=>ang(sub(w[8],w[5]),sub(w[20],w[17]));
 const tilt=h=>Math.atan2(h.pts[9].x-h.pts[0].x,h.pts[0].y-h.pts[9].y)*180/Math.PI;
 const count=w=>FING.filter(m=>bend(w,m,m+1,m+2)+bend(w,m+1,m+2,m+3)<65).length+(bend(w,1,2,3)+bend(w,2,3,4)<55&&d3(w[4],w[17])>d3(w[2],w[17])*1.12?1:0);
 const main=hs=>hs.filter(h=>h.w).sort((a,b)=>b.s-a.s)[0];
-function tag(c,t,x,y,bg='#08090ad8',fg='#fff',z=22){c.save();c.font=`600 ${z}px "Readex Pro",Tahoma`;c.direction='rtl';c.textAlign='center';const w=c.measureText(t).width+z;x=cl(x,w/2,A.W-w/2);c.fillStyle=bg;c.fillRect(x-w/2,y-z*1.05,w,z*1.5);c.fillStyle=fg;c.fillText(t,x,y);c.restore()}
-function ring(c,x,y,r,k,s='#fff'){c.beginPath();c.arc(x,y,r,-Math.PI/2,-Math.PI/2+Math.PI*2*k);c.lineWidth=7;c.strokeStyle=s;c.stroke()}
+const tag=(c,t,x,y,bg,fg,z)=>A.pill(c,t,x,y,z,bg&&bg!='#fff'&&bg!='#0000'?bg:bg=='#fff'?'rgba(255,255,255,.93)':bg,fg);
+function ring(c,x,y,r,k,s='#fff'){c.beginPath();c.arc(x,y,r,-Math.PI/2,-Math.PI/2+Math.PI*2*k);c.lineWidth=6;c.lineCap='round';c.strokeStyle=s;c.stroke()}
 const bones=(c,h)=>[[0,1,2,3,4],[0,5,6,7,8],[5,9,13,17],[9,10,11,12],[13,14,15,16],[0,17,18,19,20]].forEach(q=>A.line(c,q.map(i=>A.X(h.pts[i])),3,'#ffffffb0'));
 
 // ---------- ١) مدرّب التمارين ----------

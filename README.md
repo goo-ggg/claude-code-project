@@ -30,7 +30,7 @@ Open http://localhost:8000 in Chrome. The camera needs `localhost` or HTTPS; ope
 
 ## Files
 
-- `index.html`: page and styles
+- `index.html`, `style.css`: page and styles
 - `app.js`: tracking, overlay drawing, sound, capture, UI
 - `modes.js`, `modes2.js`: the modes above
 - `nav.js`: mode menu and switching
